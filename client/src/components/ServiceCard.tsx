@@ -2,6 +2,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { useLocation } from "wouter";
 
 interface ServiceCardProps {
   title: string;
@@ -12,9 +13,11 @@ interface ServiceCardProps {
 }
 
 export default function ServiceCard({ title, description, image, features, href }: ServiceCardProps) {
+  const [, navigate] = useLocation();
+  
   const handleLearnMore = () => {
     if (href) {
-      window.location.href = href;
+      navigate(href);
     } else {
       console.log(`Learn more about ${title}`);
     }
