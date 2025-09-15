@@ -1,0 +1,118 @@
+Perfect! Let’s map a **complete user journey** for Geeman Consulting, showing how a visitor would navigate through the website and how all the pages are linked together. I’ll structure it step by step.
+
+---
+
+## **Geeman Consulting User Journey & Page Flow**
+
+### **1. Entry Points**
+
+* **Homepage**: Main entry for most users.
+* **Direct Page Visits**: Services page, Courses page, Contact page (from search engines or ads).
+
+---
+
+### **2. Homepage Journey**
+
+* User lands on **Homepage**
+
+  * Sees hero section → clicks **“Explore Services”** → navigates to **Services Page**
+  * Sees featured courses → clicks **“View All Courses”** → navigates to **Courses Page**
+  * Scrolls to About mini-section → clicks **“Learn More About Us”** → navigates to **About Us Page**
+  * Social media icons → click → opens social media platforms
+  * Contact preview → clicks **“Contact Us”** → navigates to **Contact Page**
+
+---
+
+### **3. Services Page Journey**
+
+* Services page shows all services as cards
+
+  * Click on a service → opens **Service Detail Section/Page** (if separate)
+  * Each service page may have:
+
+    * CTA: **“Contact Us”** → goes to Contact Page
+    * CTA: **“Enroll in Courses”** (if relevant) → Courses Page
+
+---
+
+### **4. Courses Page Journey**
+
+* Courses page lists all courses
+
+  * Filter/search for a course
+  * Click on a course → opens **Course Detail Modal/Page**
+
+    * Shows syllabus, duration, instructor
+    * CTA: **“Enroll Now”** → opens enrollment form
+    * CTA: **“Contact for More Info”** → Contact Page
+
+---
+
+### **5. About Us Page Journey**
+
+* User reads about company
+
+  * Links to Services page (for deeper exploration)
+  * Links to Courses page (for educational offerings)
+  * Optional: Team member links (social media or bio)
+
+---
+
+### **6. Contact Page Journey**
+
+* User can:
+
+  * Fill out contact form → submits inquiry
+  * Use phone/email → directly reaches company
+  * Click social icons → goes to social platforms
+
+---
+
+### **7. Admin Page Journey (Internal, Protected)**
+
+* Admin logs in → accesses **Dashboard**
+
+  * Manage Courses → Add/Edit/Delete → reflected on Courses Page
+  * Manage Services → reflected on Services Page
+  * Manage Inquiries → accessible from Contact Page submissions
+  * Manage Testimonials → reflected on Homepage/Service Pages
+  * Update Social Media links → reflected on Homepage/Footer
+
+---
+
+### **8. Footer & Global Navigation**
+
+* All pages contain footer links:
+
+  * Home | About | Services | Courses | Contact
+  * Social media icons → opens platforms
+  * Newsletter signup → triggers email collection
+
+---
+
+### **Visual Flow Summary (Simplified)**
+
+```
+Homepage
+ ├─> Services Page → Service Details → Contact / Courses
+ ├─> Courses Page → Course Details → Enroll / Contact
+ ├─> About Us Page → Services / Courses
+ ├─> Contact Page
+ └─> Social Media Platforms
+```
+
+**Admin Flow (Internal):**
+
+```
+Admin Login → Dashboard
+ ├─> Manage Courses → reflected on Courses Page
+ ├─> Manage Services → reflected on Services Page
+ ├─> Manage Contacts → reflected on Contact Page
+ └─> Manage Testimonials / Social Media
+```
+
+---
+
+If you want, I can **draw a full user journey diagram**, showing arrows between all pages and user paths—like a website map flowchart—so it’s visually clear for developers or designers.
+
+Do you want me to create that diagram?
