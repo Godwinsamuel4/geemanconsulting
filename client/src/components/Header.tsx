@@ -49,13 +49,13 @@ export default function Header() {
               <img
                 src={geemanLogoLight}
                 alt="Geeman Consulting"
-                className="h-14 w-auto dark:hidden cursor-pointer"
+                className="h-16 w-auto dark:hidden cursor-pointer"
                 data-testid="logo-light"
               />
               <img
                 src={geemanLogoDark}
                 alt="Geeman Consulting"
-                className="h-14 w-auto hidden dark:block cursor-pointer"
+                className="h-16 w-auto hidden dark:block cursor-pointer"
                 data-testid="logo-dark"
               />
             </button>

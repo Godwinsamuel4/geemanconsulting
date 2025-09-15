@@ -79,7 +79,7 @@ export default function Footer() {
                 <img 
                   src={geemanLogoDark} 
                   alt="Geeman Consulting" 
-                  className="h-16 w-auto mb-4 brightness-0 invert cursor-pointer"
+                  className="h-20 w-auto mb-4 brightness-0 invert cursor-pointer"
                   data-testid="footer-logo"
                 />
               </button>

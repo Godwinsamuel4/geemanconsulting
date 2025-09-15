@@ -1,4 +1,3 @@
-
 import ServiceCard from "./ServiceCard";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
@@ -157,11 +156,11 @@ export default function ServicesSection() {
             transform: translateX(-50%);
           }
         }
-        
+
         .animate-spin-slow {
           animation: spin-slow 60s linear infinite;
         }
-        
+
         .animate-spin-slow:hover {
           animation-play-state: paused;
         }
