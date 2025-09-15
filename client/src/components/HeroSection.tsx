@@ -12,8 +12,9 @@ const scrollToSection = (sectionId: string) => {
 export default function HeroSection() {
   return (
     <section 
-      id="home" 
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
+      id="hero" 
+      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50/30 via-amber-50/20 to-background pt-20 dark:from-background dark:via-background dark:to-muted/20"
+      data-testid="hero-section"
     >
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">

@@ -80,21 +80,21 @@ export default function ServicesSection() {
   };
 
   return (
-    <section id="services" className="py-20 bg-muted/30 overflow-hidden">
+    <section id="services" className="py-20 bg-gradient-to-b from-blue-50/20 to-amber-50/10 dark:from-muted/30 dark:to-muted/10" data-testid="services-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 
+          <h2
             className="text-3xl md:text-4xl font-bold text-foreground mb-4"
             data-testid="services-title"
           >
             Our <span className="text-accent">Services</span>
           </h2>
-          <p 
+          <p
             className="text-lg text-muted-foreground max-w-3xl mx-auto"
             data-testid="services-description"
           >
-            We offer comprehensive solutions across multiple industries, combining expertise 
+            We offer comprehensive solutions across multiple industries, combining expertise
             with innovation to deliver exceptional results for our clients.
           </p>
         </div>
@@ -135,7 +135,7 @@ export default function ServicesSection() {
 
         {/* CTA */}
         <div className="text-center">
-          <Button 
+          <Button
             size="lg"
             onClick={handleViewAllServices}
             className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-8 py-4 group"
