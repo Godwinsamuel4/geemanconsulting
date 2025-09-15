@@ -2,8 +2,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Clock, Users, Star, BookOpen } from "lucide-react";
+import { useLocation } from "wouter";
 
 interface CourseCardProps {
+  id: number;
   title: string;
   description: string;
   duration: string;
@@ -16,6 +18,7 @@ interface CourseCardProps {
 }
 
 export default function CourseCard({ 
+  id,
   title, 
   description, 
   duration, 
@@ -26,12 +29,14 @@ export default function CourseCard({
   category,
   image 
 }: CourseCardProps) {
+  const [, navigate] = useLocation();
+
   const handleEnroll = () => {
-    console.log(`Enroll in course: ${title}`);
+    navigate(`/courses/${id}/enroll`);
   };
 
   const handleViewDetails = () => {
-    console.log(`View details for: ${title}`);
+    navigate(`/courses/${id}`);
   };
 
   const getLevelColor = (level: string) => {
@@ -86,10 +91,10 @@ export default function CourseCard({
         
         {/* Description */}
         <p 
-          className="text-muted-foreground mb-4 flex-grow line-clamp-3"
+          className="text-muted-foreground mb-4 flex-grow line-clamp-2 text-sm"
           data-testid={`course-description-${title.toLowerCase().replace(/\s+/g, '-')}`}
         >
-          {description}
+          {description.length > 80 ? `${description.substring(0, 80)}...` : description}
         </p>
 
         {/* Course Stats */}

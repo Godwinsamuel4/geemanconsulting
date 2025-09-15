@@ -5,8 +5,9 @@ import { ArrowRight } from "lucide-react";
 //todo: remove mock functionality - this is sample course data for design prototype
 const featuredCourses = [
   {
+    id: 1,
     title: "Digital Marketing Fundamentals",
-    description: "Learn the essentials of digital marketing including SEO, social media marketing, and analytics to grow your business online.",
+    description: "Master SEO, social media, and analytics to grow your business online.",
     duration: "8 weeks",
     level: "Beginner" as const,
     enrolled: 245,
@@ -15,8 +16,9 @@ const featuredCourses = [
     category: "Marketing"
   },
   {
+    id: 2,
     title: "Data Science & Analytics",
-    description: "Master data analysis, visualization, and machine learning techniques to extract meaningful insights from complex datasets.",
+    description: "Learn data analysis, visualization, and machine learning techniques.",
     duration: "12 weeks",
     level: "Intermediate" as const,
     enrolled: 156,
@@ -25,8 +27,9 @@ const featuredCourses = [
     category: "Technology"
   },
   {
+    id: 3,
     title: "Business Strategy & Leadership",
-    description: "Develop strategic thinking and leadership skills to drive organizational growth and manage teams effectively.",
+    description: "Develop strategic thinking and leadership skills for organizational growth.",
     duration: "10 weeks",
     level: "Advanced" as const,
     enrolled: 89,
@@ -35,8 +38,9 @@ const featuredCourses = [
     category: "Business"
   },
   {
+    id: 4,
     title: "AI & Machine Learning Basics",
-    description: "Introduction to artificial intelligence and machine learning concepts with practical applications in business.",
+    description: "Introduction to AI and ML concepts with practical business applications.",
     duration: "6 weeks",
     level: "Beginner" as const,
     enrolled: 312,
@@ -45,8 +49,9 @@ const featuredCourses = [
     category: "Technology"
   },
   {
+    id: 5,
     title: "Financial Planning & Investment",
-    description: "Learn personal finance management, investment strategies, and wealth building techniques for long-term success.",
+    description: "Personal finance, investment strategies, and wealth building techniques.",
     duration: "8 weeks",
     level: "Intermediate" as const,
     enrolled: 198,
@@ -55,8 +60,9 @@ const featuredCourses = [
     category: "Finance"
   },
   {
+    id: 6,
     title: "Project Management Professional",
-    description: "Comprehensive project management course covering methodologies, tools, and best practices for successful project delivery.",
+    description: "Comprehensive PM methodologies, tools, and best practices.",
     duration: "14 weeks",
     level: "Intermediate" as const,
     enrolled: 267,
@@ -115,6 +121,7 @@ export default function CoursesSection() {
           {featuredCourses.map((course, index) => (
             <CourseCard
               key={index}
+              id={course.id}
               title={course.title}
               description={course.description}
               duration={course.duration}

@@ -77,6 +77,18 @@ interface Inquiry {
   createdAt: string;
 }
 
+interface BlogPost {
+  id: number;
+  title: string;
+  excerpt: string;
+  content: string;
+  author: string;
+  category: string;
+  tags: string[];
+  status: string;
+  publishedAt: string;
+}
+
 export default function Admin() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
@@ -85,9 +97,10 @@ export default function Admin() {
   const [users, setUsers] = useState<User[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
+  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<any>(null);
-  const [dialogType, setDialogType] = useState<'user' | 'course' | 'inquiry'>('user');
+  const [dialogType, setDialogType] = useState<'user' | 'course' | 'inquiry' | 'blog'>('user');
 
   // Initialize mock data
   useEffect(() => {
@@ -185,6 +198,43 @@ export default function Admin() {
           message: "We'd like to discuss potential corporate training partnerships.",
           status: "Pending",
           createdAt: "2024-01-20"
+        }
+      ]);
+
+      // Mock blog posts data
+      setBlogPosts([
+        {
+          id: 1,
+          title: "The Future of Digital Marketing in 2024",
+          excerpt: "Explore the latest trends and technologies shaping the digital marketing landscape this year.",
+          content: "Digital marketing continues to evolve at a rapid pace...",
+          author: "Sarah Johnson",
+          category: "Marketing",
+          tags: ["Digital Marketing", "Trends", "Technology"],
+          status: "Published",
+          publishedAt: "2024-01-15"
+        },
+        {
+          id: 2,
+          title: "Building Effective Data Visualization Dashboards",
+          excerpt: "Learn best practices for creating dashboards that tell compelling data stories.",
+          content: "Data visualization is more than just pretty charts...",
+          author: "Dr. Michael Chen",
+          category: "Data Science",
+          tags: ["Data Visualization", "Analytics"],
+          status: "Published",
+          publishedAt: "2024-01-12"
+        },
+        {
+          id: 3,
+          title: "Leadership Strategies for Remote Teams",
+          excerpt: "Essential techniques for managing and motivating distributed teams effectively.",
+          content: "Remote work has fundamentally changed how we lead teams...",
+          author: "Emily Davis",
+          category: "Leadership",
+          tags: ["Leadership", "Remote Work"],
+          status: "Draft",
+          publishedAt: ""
         }
       ]);
     }
@@ -303,7 +353,8 @@ export default function Admin() {
     totalUsers: users.length,
     activeStudents: users.filter(u => u.role === "Student" && u.status === "Active").length,
     totalCourses: courses.length,
-    pendingInquiries: inquiries.filter(i => i.status === "Pending").length
+    pendingInquiries: inquiries.filter(i => i.status === "Pending").length,
+    publishedPosts: blogPosts.filter(p => p.status === "Published").length
   };
 
   if (!isAuthenticated) {
@@ -406,10 +457,11 @@ export default function Admin() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Tabs defaultValue="dashboard" className="w-full">
-            <TabsList className="grid w-full grid-cols-5">
+            <TabsList className="grid w-full grid-cols-6">
               <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
               <TabsTrigger value="users">Users</TabsTrigger>
               <TabsTrigger value="courses">Courses</TabsTrigger>
+              <TabsTrigger value="blog">Blog</TabsTrigger>
               <TabsTrigger value="inquiries">Inquiries</TabsTrigger>
               <TabsTrigger value="settings">Settings</TabsTrigger>
             </TabsList>
@@ -460,6 +512,18 @@ export default function Admin() {
                       <div>
                         <p className="text-2xl font-bold">{dashboardStats.pendingInquiries}</p>
                         <p className="text-muted-foreground text-sm">Pending Inquiries</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardContent className="p-6">
+                    <div className="flex items-center gap-4">
+                      <FileText className="h-8 w-8 text-accent" />
+                      <div>
+                        <p className="text-2xl font-bold">{dashboardStats.publishedPosts}</p>
+                        <p className="text-muted-foreground text-sm">Published Posts</p>
                       </div>
                     </div>
                   </CardContent>
@@ -628,6 +692,87 @@ export default function Admin() {
                             variant="ghost"
                             size="sm"
                             onClick={() => handleDeleteCourse(course.id)}
+                          >
+                            <Trash2 className="h-4 w-4 text-red-500" />
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </Card>
+            </TabsContent>
+
+            {/* Blog Tab */}
+            <TabsContent value="blog" className="space-y-4">
+              <div className="flex justify-between items-center">
+                <h3 className="text-lg font-semibold">Blog Management</h3>
+                <Button 
+                  onClick={() => {
+                    setDialogType('blog');
+                    setEditingItem(null);
+                    setIsDialogOpen(true);
+                  }}
+                >
+                  <Plus className="mr-2 h-4 w-4" />
+                  Add Post
+                </Button>
+              </div>
+              <Card>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Title</TableHead>
+                      <TableHead>Author</TableHead>
+                      <TableHead>Category</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead>Published</TableHead>
+                      <TableHead>Actions</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {blogPosts.map((post) => (
+                      <TableRow key={post.id}>
+                        <TableCell className="font-medium">{post.title}</TableCell>
+                        <TableCell>{post.author}</TableCell>
+                        <TableCell>
+                          <Badge variant="outline">{post.category}</Badge>
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant={post.status === "Published" ? "default" : "secondary"}>
+                            {post.status}
+                          </Badge>
+                        </TableCell>
+                        <TableCell>{post.publishedAt || 'Not published'}</TableCell>
+                        <TableCell className="space-x-2">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => window.open(`/blog/${post.id}`, '_blank')}
+                          >
+                            <Eye className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => {
+                              setDialogType('blog');
+                              setEditingItem(post);
+                              setIsDialogOpen(true);
+                            }}
+                          >
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => {
+                              setBlogPosts(blogPosts.filter(p => p.id !== post.id));
+                              toast({
+                                title: "Post deleted",
+                                description: "Blog post has been removed successfully."
+                              });
+                            }}
                           >
                             <Trash2 className="h-4 w-4 text-red-500" />
                           </Button>

@@ -57,18 +57,54 @@ const curriculum = [
   {
     module: "Module 1: Introduction to Digital Marketing",
     lessons: [
-      { title: "What is Digital Marketing?", duration: "15 min", type: "video" },
-      { title: "Digital Marketing Landscape", duration: "20 min", type: "video" },
-      { title: "Setting SMART Goals", duration: "25 min", type: "video" },
+      { 
+        title: "What is Digital Marketing?", 
+        duration: "15 min", 
+        type: "video",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        description: "Learn the fundamentals of digital marketing"
+      },
+      { 
+        title: "Digital Marketing Landscape", 
+        duration: "20 min", 
+        type: "video",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        description: "Explore the current digital marketing ecosystem"
+      },
+      { 
+        title: "Setting SMART Goals", 
+        duration: "25 min", 
+        type: "video",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        description: "Learn to set effective marketing goals"
+      },
       { title: "Module 1 Assessment", duration: "10 min", type: "quiz" }
     ]
   },
   {
     module: "Module 2: Search Engine Optimization (SEO)",
     lessons: [
-      { title: "SEO Fundamentals", duration: "30 min", type: "video" },
-      { title: "Keyword Research", duration: "35 min", type: "video" },
-      { title: "On-Page Optimization", duration: "40 min", type: "video" },
+      { 
+        title: "SEO Fundamentals", 
+        duration: "30 min", 
+        type: "video",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        description: "Master SEO basics and principles"
+      },
+      { 
+        title: "Keyword Research", 
+        duration: "35 min", 
+        type: "video",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        description: "Learn effective keyword research techniques"
+      },
+      { 
+        title: "On-Page Optimization", 
+        duration: "40 min", 
+        type: "video",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        description: "Optimize your web pages for search engines"
+      },
       { title: "SEO Tools Workshop", duration: "45 min", type: "practical" },
       { title: "Module 2 Project", duration: "60 min", type: "project" }
     ]
@@ -76,19 +112,61 @@ const curriculum = [
   {
     module: "Module 3: Social Media Marketing",
     lessons: [
-      { title: "Platform Overview", duration: "25 min", type: "video" },
-      { title: "Content Creation Strategies", duration: "35 min", type: "video" },
-      { title: "Community Management", duration: "30 min", type: "video" },
-      { title: "Social Media Analytics", duration: "25 min", type: "video" },
+      { 
+        title: "Platform Overview", 
+        duration: "25 min", 
+        type: "video",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        description: "Overview of major social media platforms"
+      },
+      { 
+        title: "Content Creation Strategies", 
+        duration: "35 min", 
+        type: "video",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        description: "Create engaging social media content"
+      },
+      { 
+        title: "Community Management", 
+        duration: "30 min", 
+        type: "video",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        description: "Build and manage online communities"
+      },
+      { 
+        title: "Social Media Analytics", 
+        duration: "25 min", 
+        type: "video",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        description: "Measure social media performance"
+      },
       { title: "Campaign Creation Exercise", duration: "50 min", type: "practical" }
     ]
   },
   {
     module: "Module 4: Content Marketing",
     lessons: [
-      { title: "Content Strategy Development", duration: "30 min", type: "video" },
-      { title: "Blogging Best Practices", duration: "25 min", type: "video" },
-      { title: "Video Content Creation", duration: "35 min", type: "video" },
+      { 
+        title: "Content Strategy Development", 
+        duration: "30 min", 
+        type: "video",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        description: "Develop comprehensive content strategies"
+      },
+      { 
+        title: "Blogging Best Practices", 
+        duration: "25 min", 
+        type: "video",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        description: "Master the art of effective blogging"
+      },
+      { 
+        title: "Video Content Creation", 
+        duration: "35 min", 
+        type: "video",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        description: "Create compelling video content"
+      },
       { title: "Content Calendar Planning", duration: "40 min", type: "practical" }
     ]
   }
@@ -120,8 +198,7 @@ export default function CourseDetail() {
   const [isEnrolled, setIsEnrolled] = useState(false);
 
   const handleEnroll = () => {
-    setIsEnrolled(true);
-    // In real app, this would handle payment and enrollment
+    navigate("/courses/1/enroll");
   };
 
   const handleContactInstructor = () => {
@@ -382,16 +459,43 @@ export default function CourseDetail() {
                           {module.lessons.map((lesson, lessonIndex) => (
                             <div 
                               key={lessonIndex}
-                              className="flex items-center justify-between p-2 hover:bg-muted/50 rounded"
+                              className="flex items-center justify-between p-3 hover:bg-muted/50 rounded border"
                               data-testid={`lesson-${moduleIndex}-${lessonIndex}`}
                             >
-                              <div className="flex items-center gap-3">
+                              <div className="flex items-center gap-3 flex-1">
                                 {getTypeIcon(lesson.type)}
-                                <span>{lesson.title}</span>
+                                <div className="flex-1">
+                                  <div className="font-medium">{lesson.title}</div>
+                                  {lesson.description && (
+                                    <div className="text-sm text-muted-foreground">{lesson.description}</div>
+                                  )}
+                                </div>
                               </div>
-                              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                <Clock className="h-3 w-3" />
-                                {lesson.duration}
+                              <div className="flex items-center gap-3">
+                                <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                                  <Clock className="h-3 w-3" />
+                                  {lesson.duration}
+                                </div>
+                                {lesson.type === "video" && lesson.videoUrl && isEnrolled && (
+                                  <Button
+                                    size="sm"
+                                    onClick={() => window.open(lesson.videoUrl, '_blank')}
+                                    className="ml-2"
+                                  >
+                                    <Play className="h-3 w-3 mr-1" />
+                                    Watch
+                                  </Button>
+                                )}
+                                {lesson.type === "video" && !isEnrolled && (
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    disabled
+                                  >
+                                    <Play className="h-3 w-3 mr-1" />
+                                    Enroll to Watch
+                                  </Button>
+                                )}
                               </div>
                             </div>
                           ))}
