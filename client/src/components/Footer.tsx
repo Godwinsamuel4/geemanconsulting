@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { 
   Mail, 
   Phone, 
@@ -17,6 +18,7 @@ import geemanLogoDark from "@assets/Geeman logo dark_1757955110283.png";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
+  const [location, navigate] = useLocation();
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,10 +26,16 @@ export default function Footer() {
     setEmail("");
   };
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+  const handleNavigation = (path: string, sectionId?: string) => {
+    if (location === "/" && sectionId) {
+      // If we're on home page and clicking section link, scroll to section
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    } else {
+      // Navigate to page
+      navigate(path);
     }
   };
 
@@ -95,7 +103,7 @@ export default function Footer() {
               <ul className="space-y-2 text-sm">
                 <li>
                   <button 
-                    onClick={() => scrollToSection('home')}
+                    onClick={() => handleNavigation('/', 'home')}
                     className="text-primary-foreground/80 hover:text-accent transition-colors"
                     data-testid="footer-link-home"
                   >
@@ -104,7 +112,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <button 
-                    onClick={() => scrollToSection('about')}
+                    onClick={() => handleNavigation('/about', 'about')}
                     className="text-primary-foreground/80 hover:text-accent transition-colors"
                     data-testid="footer-link-about"
                   >
@@ -113,7 +121,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <button 
-                    onClick={() => scrollToSection('services')}
+                    onClick={() => handleNavigation('/services', 'services')}
                     className="text-primary-foreground/80 hover:text-accent transition-colors"
                     data-testid="footer-link-services"
                   >
@@ -122,7 +130,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <button 
-                    onClick={() => scrollToSection('courses')}
+                    onClick={() => handleNavigation('/courses', 'courses')}
                     className="text-primary-foreground/80 hover:text-accent transition-colors"
                     data-testid="footer-link-courses"
                   >
@@ -131,7 +139,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <button 
-                    onClick={() => scrollToSection('contact')}
+                    onClick={() => handleNavigation('/contact', 'contact')}
                     className="text-primary-foreground/80 hover:text-accent transition-colors"
                     data-testid="footer-link-contact"
                   >
@@ -140,11 +148,11 @@ export default function Footer() {
                 </li>
                 <li>
                   <button 
-                    onClick={() => console.log("Navigate to careers")}
+                    onClick={() => navigate('/admin')}
                     className="text-primary-foreground/80 hover:text-accent transition-colors"
-                    data-testid="footer-link-careers"
+                    data-testid="footer-link-admin"
                   >
-                    Careers
+                    Admin
                   </button>
                 </li>
               </ul>
