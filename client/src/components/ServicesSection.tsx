@@ -1,6 +1,8 @@
+
 import ServiceCard from "./ServiceCard";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { useLocation } from "wouter";
 
 // Import service images
 import itServicesImage from "@assets/generated_images/IT_services_illustration_606a7e8e.png";
@@ -15,69 +17,71 @@ import dataVizServicesImage from "@assets/generated_images/Data_visualization_se
 const services = [
   {
     title: "Information Technology",
-    description: "Comprehensive IT solutions including cloud computing, cybersecurity, and digital transformation services to modernize your business infrastructure.",
+    description: "Comprehensive IT solutions including cloud computing, cybersecurity, and digital transformation services",
     image: itServicesImage,
-    features: ["Cloud Computing Solutions", "Cybersecurity Services", "Digital Transformation", "IT Infrastructure Management"],
-    href: "/services/it"
+    features: ["Cloud Computing", "Cybersecurity", "Digital Transformation", "IT Infrastructure"],
+    href: "/services"
   },
   {
     title: "Travel & Tourism",
-    description: "Complete travel and tourism services including vacation planning, corporate travel, and destination management solutions.",
+    description: "Complete travel and tourism services including vacation planning and destination management",
     image: travelServicesImage,
-    features: ["Vacation Planning", "Corporate Travel Solutions", "Destination Management", "Travel Booking Systems"],
-    href: "/services/travel"
+    features: ["Vacation Planning", "Corporate Travel", "Destination Management", "Booking Systems"],
+    href: "/services"
   },
   {
     title: "Business Consulting",
-    description: "Strategic business consulting services to help organizations optimize operations, improve efficiency, and achieve sustainable growth.",
+    description: "Strategic business consulting services to optimize operations and achieve sustainable growth",
     image: consultingServicesImage,
     features: ["Strategic Planning", "Process Optimization", "Financial Advisory", "Market Analysis"],
-    href: "/services/consulting"
+    href: "/services"
   },
   {
     title: "Support Services",
-    description: "Professional customer support and helpdesk services to ensure your clients receive exceptional service around the clock.",
+    description: "Professional customer support and helpdesk services for exceptional client experience",
     image: supportServicesImage,
-    features: ["24/7 Customer Support", "Technical Helpdesk", "Live Chat Solutions", "Multilingual Support"],
-    href: "/services/support"
+    features: ["24/7 Support", "Technical Helpdesk", "Live Chat", "Multilingual Support"],
+    href: "/services"
   },
   {
     title: "Education & Training",
-    description: "Comprehensive educational programs and professional training courses designed to develop skills and enhance career growth.",
+    description: "Comprehensive educational programs and professional training for skill development",
     image: educationServicesImage,
     features: ["Professional Courses", "Skill Development", "Certification Programs", "Corporate Training"],
-    href: "/services/education"
+    href: "/courses"
   },
   {
     title: "Artificial Intelligence",
-    description: "Cutting-edge AI solutions including machine learning, automation, and intelligent systems to transform your business operations.",
+    description: "Cutting-edge AI solutions including machine learning and automation systems",
     image: aiServicesImage,
-    features: ["Machine Learning Solutions", "Process Automation", "AI Chatbots", "Predictive Analytics"],
-    href: "/services/ai"
+    features: ["Machine Learning", "Process Automation", "AI Chatbots", "Predictive Analytics"],
+    href: "/services"
   },
   {
     title: "Clothing & Apparel",
-    description: "Fashion and apparel business solutions including design consultation, supply chain management, and retail strategy.",
+    description: "Fashion and apparel business solutions including design and supply chain management",
     image: clothingServicesImage,
-    features: ["Fashion Design Consultation", "Supply Chain Management", "Retail Strategy", "Brand Development"],
-    href: "/services/clothing"
+    features: ["Fashion Design", "Supply Chain", "Retail Strategy", "Brand Development"],
+    href: "/services"
   },
   {
     title: "Data Visualization",
-    description: "Transform complex data into actionable insights with professional data visualization and business intelligence solutions.",
+    description: "Transform complex data into actionable insights with business intelligence solutions",
     image: dataVizServicesImage,
-    features: ["Business Intelligence Dashboards", "Interactive Charts", "Data Analytics", "Reporting Solutions"],
-    href: "/services/data-viz"
+    features: ["Business Intelligence", "Interactive Charts", "Data Analytics", "Reporting Solutions"],
+    href: "/services"
   }
 ];
 
 export default function ServicesSection() {
+  const [, navigate] = useLocation();
+
   const handleViewAllServices = () => {
-    console.log("Navigate to all services page");
+    navigate("/services");
   };
 
   return (
-    <section id="services" className="py-20 bg-muted/30">
+    <section id="services" className="py-20 bg-muted/30 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -96,18 +100,38 @@ export default function ServicesSection() {
           </p>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
-          {services.map((service, index) => (
-            <ServiceCard
-              key={index}
-              title={service.title}
-              description={service.description}
-              image={service.image}
-              features={service.features}
-              href={service.href}
-            />
-          ))}
+        {/* Rotating Services Container */}
+        <div className="relative mb-12">
+          <div className="flex animate-spin-slow gap-6 w-max">
+            {/* First set of services */}
+            <div className="flex gap-6">
+              {services.map((service, index) => (
+                <div key={index} className="w-72 flex-shrink-0">
+                  <ServiceCard
+                    title={service.title}
+                    description={service.description}
+                    image={service.image}
+                    features={service.features}
+                    href={service.href}
+                  />
+                </div>
+              ))}
+            </div>
+            {/* Duplicate set for seamless loop */}
+            <div className="flex gap-6">
+              {services.map((service, index) => (
+                <div key={`duplicate-${index}`} className="w-72 flex-shrink-0">
+                  <ServiceCard
+                    title={service.title}
+                    description={service.description}
+                    image={service.image}
+                    features={service.features}
+                    href={service.href}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* CTA */}
@@ -123,6 +147,25 @@ export default function ServicesSection() {
           </Button>
         </div>
       </div>
+
+      <style jsx>{`
+        @keyframes spin-slow {
+          from {
+            transform: translateX(0);
+          }
+          to {
+            transform: translateX(-50%);
+          }
+        }
+        
+        .animate-spin-slow {
+          animation: spin-slow 60s linear infinite;
+        }
+        
+        .animate-spin-slow:hover {
+          animation-play-state: paused;
+        }
+      `}</style>
     </section>
   );
 }

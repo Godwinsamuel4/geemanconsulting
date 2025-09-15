@@ -5,6 +5,15 @@ import { useLocation } from "wouter";
 import geemanLogoLight from "@assets/Geeman-logo light_1757955110284.png";
 import geemanLogoDark from "@assets/Geeman logo dark_1757955110283.png";
 
+// Define navigation items with proper routing
+const navItems = [
+  { name: "Home", href: "/" },
+  { name: "Services", href: "/services" },
+  { name: "Courses", href: "/courses" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/contact" },
+];
+
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -18,23 +27,16 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleNavigation = (path: string, sectionId?: string) => {
-    setIsMobileMenuOpen(false);
-    
-    if (location === "/" && sectionId) {
-      // If we're on home page and clicking section link, scroll to section
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
-    } else {
-      // Navigate to page
-      navigate(path);
+  // Function to scroll to a specific section on the current page
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <header 
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled ? 'bg-background/95 backdrop-blur-sm border-b' : 'bg-transparent'
       }`}
@@ -43,16 +45,16 @@ export default function Header() {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <button onClick={() => handleNavigation('/', 'home')} className="focus:outline-none">
-              <img 
-                src={geemanLogoLight} 
-                alt="Geeman Consulting" 
+            <button onClick={() => navigate('/')} className="focus:outline-none">
+              <img
+                src={geemanLogoLight}
+                alt="Geeman Consulting"
                 className="h-14 w-auto dark:hidden cursor-pointer"
                 data-testid="logo-light"
               />
-              <img 
-                src={geemanLogoDark} 
-                alt="Geeman Consulting" 
+              <img
+                src={geemanLogoDark}
+                alt="Geeman Consulting"
                 className="h-14 w-auto hidden dark:block cursor-pointer"
                 data-testid="logo-dark"
               />
@@ -60,48 +62,36 @@ export default function Header() {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            <button 
-              onClick={() => handleNavigation('/', 'home')}
-              className="text-foreground hover:text-accent transition-colors font-medium"
-              data-testid="nav-home"
-            >
-              Home
-            </button>
-            <button 
-              onClick={() => handleNavigation('/services', 'services')}
-              className="text-foreground hover:text-accent transition-colors font-medium"
-              data-testid="nav-services"
-            >
-              Services
-            </button>
-            <button 
-              onClick={() => handleNavigation('/courses', 'courses')}
-              className="text-foreground hover:text-accent transition-colors font-medium"
-              data-testid="nav-courses"
-            >
-              Courses
-            </button>
-            <button 
-              onClick={() => handleNavigation('/about', 'about')}
-              className="text-foreground hover:text-accent transition-colors font-medium"
-              data-testid="nav-about"
-            >
-              About
-            </button>
-            <button 
-              onClick={() => handleNavigation('/contact', 'contact')}
-              className="text-foreground hover:text-accent transition-colors font-medium"
-              data-testid="nav-contact"
-            >
-              Contact
-            </button>
+          <nav className="hidden md:block">
+            <ul className="flex items-center space-x-8">
+              {navItems.map((item) => (
+                <li key={item.name}>
+                  {item.href.startsWith('/') ? (
+                    <button
+                      onClick={() => navigate(item.href)}
+                      className="text-foreground hover:text-accent transition-colors duration-200 font-medium"
+                      data-testid={`nav-${item.name.toLowerCase().replace(/\s+/g, '-')}`}
+                    >
+                      {item.name}
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => scrollToSection(item.href.slice(1))}
+                      className="text-foreground hover:text-accent transition-colors duration-200 font-medium"
+                      data-testid={`nav-${item.name.toLowerCase().replace(/\s+/g, '-')}`}
+                    >
+                      {item.name}
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
           </nav>
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button 
-              onClick={() => handleNavigation('/contact', 'contact')}
+            <Button
+              onClick={() => navigate('/contact')}
               className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
               data-testid="button-get-started"
             >
@@ -125,51 +115,36 @@ export default function Header() {
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
           <div className="md:hidden bg-background border-t border-border">
-            <div className="px-2 pt-2 pb-3 space-y-1">
-              <button
-                onClick={() => handleNavigation('/', 'home')}
-                className="block px-3 py-2 text-foreground hover:text-accent transition-colors font-medium w-full text-left"
-                data-testid="mobile-nav-home"
+            <nav className="px-4 py-4 border-t border-border/10">
+              <ul className="space-y-2">
+                {navItems.map((item) => (
+                  <li key={item.name}>
+                    <button
+                      onClick={() => {
+                        if (item.href.startsWith('/')) {
+                          navigate(item.href);
+                        } else {
+                          scrollToSection(item.href.slice(1));
+                        }
+                        setIsMobileMenuOpen(false);
+                      }}
+                      className="w-full text-left px-3 py-2 text-foreground hover:text-accent hover:bg-accent/5 rounded-md transition-colors duration-200"
+                      data-testid={`mobile-nav-${item.name.toLowerCase().replace(/\s+/g, '-')}`}
+                    >
+                      {item.name}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="px-4 py-2">
+              <Button
+                onClick={() => navigate('/contact')}
+                className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
+                data-testid="mobile-button-get-started"
               >
-                Home
-              </button>
-              <button
-                onClick={() => handleNavigation('/services', 'services')}
-                className="block px-3 py-2 text-foreground hover:text-accent transition-colors font-medium w-full text-left"
-                data-testid="mobile-nav-services"
-              >
-                Services
-              </button>
-              <button
-                onClick={() => handleNavigation('/courses', 'courses')}
-                className="block px-3 py-2 text-foreground hover:text-accent transition-colors font-medium w-full text-left"
-                data-testid="mobile-nav-courses"
-              >
-                Courses
-              </button>
-              <button
-                onClick={() => handleNavigation('/about', 'about')}
-                className="block px-3 py-2 text-foreground hover:text-accent transition-colors font-medium w-full text-left"
-                data-testid="mobile-nav-about"
-              >
-                About
-              </button>
-              <button
-                onClick={() => handleNavigation('/contact', 'contact')}
-                className="block px-3 py-2 text-foreground hover:text-accent transition-colors font-medium w-full text-left"
-                data-testid="mobile-nav-contact"
-              >
-                Contact
-              </button>
-              <div className="px-3 py-2">
-                <Button 
-                  onClick={() => handleNavigation('/contact', 'contact')}
-                  className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
-                  data-testid="mobile-button-get-started"
-                >
-                  Get Started
-                </Button>
-              </div>
+                Get Started
+              </Button>
             </div>
           </div>
         )}

@@ -58,6 +58,15 @@ export default function Footer() {
     "Data Visualization"
   ];
 
+  const quickLinks = [
+    "Home",
+    "About Us",
+    "Services",
+    "Courses",
+    "Contact",
+    "Admin"
+  ];
+
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -78,7 +87,7 @@ export default function Footer() {
                 Empowering businesses and individuals with innovative solutions 
                 that drive growth, efficiency, and long-term success.
               </p>
-              
+
               {/* Contact Info */}
               <div className="space-y-3 text-sm">
                 <div className="flex items-center gap-2">
@@ -101,62 +110,26 @@ export default function Footer() {
 
             {/* Quick Links */}
             <div>
-              <h3 className="text-lg font-semibold mb-4" data-testid="footer-quick-links-title">Quick Links</h3>
+              <h3 className="text-lg font-semibold mb-4" data-testid="footer-quicklinks-title">Quick Links</h3>
               <ul className="space-y-2 text-sm">
-                <li>
-                  <button 
-                    onClick={() => handleNavigation('/', 'home')}
-                    className="text-primary-foreground/80 hover:text-accent transition-colors"
-                    data-testid="footer-link-home"
-                  >
-                    Home
-                  </button>
-                </li>
-                <li>
-                  <button 
-                    onClick={() => handleNavigation('/about', 'about')}
-                    className="text-primary-foreground/80 hover:text-accent transition-colors"
-                    data-testid="footer-link-about"
-                  >
-                    About Us
-                  </button>
-                </li>
-                <li>
-                  <button 
-                    onClick={() => handleNavigation('/services', 'services')}
-                    className="text-primary-foreground/80 hover:text-accent transition-colors"
-                    data-testid="footer-link-services"
-                  >
-                    Services
-                  </button>
-                </li>
-                <li>
-                  <button 
-                    onClick={() => handleNavigation('/courses', 'courses')}
-                    className="text-primary-foreground/80 hover:text-accent transition-colors"
-                    data-testid="footer-link-courses"
-                  >
-                    Courses
-                  </button>
-                </li>
-                <li>
-                  <button 
-                    onClick={() => handleNavigation('/contact', 'contact')}
-                    className="text-primary-foreground/80 hover:text-accent transition-colors"
-                    data-testid="footer-link-contact"
-                  >
-                    Contact
-                  </button>
-                </li>
-                <li>
-                  <button 
-                    onClick={() => navigate('/admin')}
-                    className="text-primary-foreground/80 hover:text-accent transition-colors"
-                    data-testid="footer-link-admin"
-                  >
-                    Admin
-                  </button>
-                </li>
+                {quickLinks.map((link, index) => {
+                  const linkHrefs = ['/', '/about', '/services', '/courses', '/contact'];
+                  return (
+                    <li key={index}>
+                      <button 
+                        onClick={() => {
+                          if (linkHrefs[index]) {
+                            window.location.href = linkHrefs[index];
+                          }
+                        }}
+                        className="text-primary-foreground/80 hover:text-accent transition-colors text-left"
+                        data-testid={`footer-link-${link.toLowerCase().replace(/\s+/g, '-')}`}
+                      >
+                        {link}
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
@@ -184,7 +157,7 @@ export default function Footer() {
               <p className="text-primary-foreground/80 text-sm mb-4">
                 Subscribe to our newsletter for the latest updates and insights.
               </p>
-              
+
               <form onSubmit={handleNewsletterSubmit} className="space-y-3">
                 <Input
                   type="email"
