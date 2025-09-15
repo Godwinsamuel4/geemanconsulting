@@ -3,6 +3,8 @@ import HeroSection from "@/components/HeroSection";
 import ServicesSection from "@/components/ServicesSection";
 import CoursesSection from "@/components/CoursesSection";
 import AboutSection from "@/components/AboutSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
+import PartnersSection from "@/components/PartnersSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -21,9 +23,11 @@ export default function Home() {
       {/* Main Content */}
       <main>
         <HeroSection />
+        <AboutSection />
         <ServicesSection />
         <CoursesSection />
-        <AboutSection />
+        <TestimonialsSection />
+        <PartnersSection />
         <ContactSection />
       </main>
 
