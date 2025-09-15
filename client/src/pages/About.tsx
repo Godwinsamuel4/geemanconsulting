@@ -45,7 +45,7 @@ export default function About() {
       <Header />
 
       {/* Main Content */}
-      <main className="pt-16">
+      <main className="pt-20">
         {/* Page Header */}
         <section className="py-12 bg-primary text-primary-foreground">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

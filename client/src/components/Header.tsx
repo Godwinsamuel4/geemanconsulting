@@ -40,19 +40,19 @@ export default function Header() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <div className="flex-shrink-0">
             <img 
               src={geemanLogoLight} 
               alt="Geeman Consulting" 
-              className="h-10 w-auto dark:hidden"
+              className="h-14 w-auto dark:hidden"
               data-testid="logo-light"
             />
             <img 
               src={geemanLogoDark} 
               alt="Geeman Consulting" 
-              className="h-10 w-auto hidden dark:block"
+              className="h-14 w-auto hidden dark:block"
               data-testid="logo-dark"
             />
           </div>

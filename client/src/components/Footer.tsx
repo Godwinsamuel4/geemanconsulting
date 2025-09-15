@@ -69,7 +69,7 @@ export default function Footer() {
               <img 
                 src={geemanLogoDark} 
                 alt="Geeman Consulting" 
-                className="h-12 w-auto mb-4 brightness-0 invert"
+                className="h-16 w-auto mb-4 brightness-0 invert"
                 data-testid="footer-logo"
               />
               <p className="text-primary-foreground/80 mb-6" data-testid="footer-company-description">

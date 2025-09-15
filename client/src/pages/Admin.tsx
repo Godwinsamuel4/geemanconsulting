@@ -128,7 +128,7 @@ export default function Admin() {
 
       <Header />
 
-      <main className="pt-16">
+      <main className="pt-20">
         {/* Page Header */}
         <section className="py-6 bg-primary text-primary-foreground">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
