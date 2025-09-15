@@ -13,7 +13,8 @@ const featuredCourses = [
     enrolled: 245,
     rating: 4.8,
     price: "$299",
-    category: "Marketing"
+    category: "Marketing",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop"
   },
   {
     id: 2,
@@ -24,7 +25,8 @@ const featuredCourses = [
     enrolled: 156,
     rating: 4.9,
     price: "$499",
-    category: "Technology"
+    category: "Technology",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop"
   },
   {
     id: 3,
@@ -35,7 +37,8 @@ const featuredCourses = [
     enrolled: 89,
     rating: 4.7,
     price: "$399",
-    category: "Business"
+    category: "Business",
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=250&fit=crop"
   },
   {
     id: 4,
@@ -46,7 +49,8 @@ const featuredCourses = [
     enrolled: 312,
     rating: 4.6,
     price: "$249",
-    category: "Technology"
+    category: "Technology",
+    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=250&fit=crop"
   },
   {
     id: 5,
@@ -57,7 +61,8 @@ const featuredCourses = [
     enrolled: 198,
     rating: 4.8,
     price: "$349",
-    category: "Finance"
+    category: "Finance",
+    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=250&fit=crop"
   },
   {
     id: 6,
@@ -68,7 +73,8 @@ const featuredCourses = [
     enrolled: 267,
     rating: 4.9,
     price: "$599",
-    category: "Management"
+    category: "Management",
+    image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=250&fit=crop"
   }
 ];
 
@@ -130,6 +136,7 @@ export default function CoursesSection() {
               rating={course.rating}
               price={course.price}
               category={course.category}
+              image={course.image}
             />
           ))}
         </div>

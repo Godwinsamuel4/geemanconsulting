@@ -51,20 +51,20 @@ export default function CourseCard({
   return (
     <Card className="group overflow-hidden hover-elevate transition-all duration-300 h-full">
       {/* Course Image/Icon */}
-      <div className="relative bg-gradient-to-br from-primary/10 to-accent/10 p-8">
+      <div className="relative overflow-hidden">
         {image ? (
           <img 
             src={image} 
             alt={title}
-            className="w-full h-32 object-cover rounded-lg"
+            className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
           />
         ) : (
-          <div className="flex items-center justify-center h-32">
+          <div className="flex items-center justify-center h-48 bg-gradient-to-br from-primary/10 to-accent/10">
             <BookOpen className="h-16 w-16 text-accent" />
           </div>
         )}
         <Badge 
-          className={`absolute top-2 right-2 ${getLevelColor(level)}`}
+          className={`absolute top-3 right-3 ${getLevelColor(level)} backdrop-blur-sm`}
           data-testid={`course-level-${title.toLowerCase().replace(/\s+/g, '-')}`}
         >
           {level}
