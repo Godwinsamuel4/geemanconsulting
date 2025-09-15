@@ -43,18 +43,20 @@ export default function Header() {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <img 
-              src={geemanLogoLight} 
-              alt="Geeman Consulting" 
-              className="h-14 w-auto dark:hidden"
-              data-testid="logo-light"
-            />
-            <img 
-              src={geemanLogoDark} 
-              alt="Geeman Consulting" 
-              className="h-14 w-auto hidden dark:block"
-              data-testid="logo-dark"
-            />
+            <button onClick={() => handleNavigation('/', 'home')} className="focus:outline-none">
+              <img 
+                src={geemanLogoLight} 
+                alt="Geeman Consulting" 
+                className="h-14 w-auto dark:hidden cursor-pointer"
+                data-testid="logo-light"
+              />
+              <img 
+                src={geemanLogoDark} 
+                alt="Geeman Consulting" 
+                className="h-14 w-auto hidden dark:block cursor-pointer"
+                data-testid="logo-dark"
+              />
+            </button>
           </div>
 
           {/* Desktop Navigation */}

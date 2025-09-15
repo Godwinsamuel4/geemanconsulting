@@ -1,15 +1,15 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play } from "lucide-react";
-import heroImage from "@assets/generated_images/Business_team_hero_background_6f93d952.png";
+import heroBackground from "@assets/generated_images/Business_team_hero_background_6f93d952.png";
+
+const scrollToSection = (sectionId: string) => {
+  const element = document.getElementById(sectionId);
+  if (element) {
+    element.scrollIntoView({ behavior: "smooth" });
+  }
+};
 
 export default function HeroSection() {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <section 
       id="home" 
@@ -18,7 +18,7 @@ export default function HeroSection() {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
-          src={heroImage} 
+          src={heroBackground} 
           alt="Professional business team collaboration" 
           className="w-full h-full object-cover"
         />
@@ -35,7 +35,7 @@ export default function HeroSection() {
             Empowering Growth,{" "}
             <span className="text-accent">Driving Excellence</span>
           </h1>
-          
+
           <p 
             className="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed max-w-3xl mx-auto"
             data-testid="hero-description"
@@ -54,7 +54,7 @@ export default function HeroSection() {
               Explore Our Services
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </Button>
-            
+
             <Button 
               size="lg"
               variant="outline"

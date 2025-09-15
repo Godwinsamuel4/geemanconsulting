@@ -66,12 +66,14 @@ export default function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Company Info */}
             <div className="lg:col-span-1">
-              <img 
-                src={geemanLogoDark} 
-                alt="Geeman Consulting" 
-                className="h-16 w-auto mb-4 brightness-0 invert"
-                data-testid="footer-logo"
-              />
+              <button onClick={() => handleNavigation('/', 'home')} className="focus:outline-none">
+                <img 
+                  src={geemanLogoDark} 
+                  alt="Geeman Consulting" 
+                  className="h-16 w-auto mb-4 brightness-0 invert cursor-pointer"
+                  data-testid="footer-logo"
+                />
+              </button>
               <p className="text-primary-foreground/80 mb-6" data-testid="footer-company-description">
                 Empowering businesses and individuals with innovative solutions 
                 that drive growth, efficiency, and long-term success.

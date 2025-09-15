@@ -68,11 +68,11 @@ const featuredCourses = [
 
 export default function CoursesSection() {
   const handleViewAllCourses = () => {
-    console.log("Navigate to all courses page");
+    window.location.href = "/courses";
   };
 
   const handleEnrollNow = () => {
-    console.log("Navigate to enrollment page");
+    window.location.href = "/contact";
   };
 
   return (
